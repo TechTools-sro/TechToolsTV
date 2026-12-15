@@ -27,6 +27,14 @@ Developer options do show an **OEM unlocking** switch ("Allow the bootloader to 
 | Idle CPU | 91 to 94 % |
 | Temperature | 60 to 63 °C, no throttling |
 
+After the new home screen was installed the same evening, before any restart:
+
+| Measurement | Before | After |
+|---|---|---|
+| Janky frames while moving around Home | 6 to 7 % | 0 % |
+| Median time per frame | 16 to 23 ms | 8 ms |
+| Slowest tenth of frames | 31 ms | 10 ms |
+
 The most likely cause of the lag is memory pressure. A really bad stutter did not show up while measuring.
 
 ⚠️ A load average around 20 means nothing here: 19 Realtek driver threads wait permanently.
@@ -41,6 +49,10 @@ The most likely cause of the lag is memory pressure. A really bad stutter did no
 ## Must stay enabled
 
 `com.tcl.ttvs` (delivers the system updates, despite its Alexa and statistics services), `com.tcl.suspension` (HDMI input menu), `com.tcl.tv`, `com.tcl.tvinput`, `com.tcl.systemserver`, `com.tcl.dashboard`, `com.tcl.autopair`, `com.google.android.gms`.
+
+## Taking over Home
+
+Google's setup wizard, `com.google.android.tungsten.setupwraith`, also claims Home and wins over a new launcher. It has to be off first, which is why `install.sh` applies the package list before it installs the home screen. No saved Wi-Fi network belonged to the wizard on our TV.
 
 ## Remote control
 

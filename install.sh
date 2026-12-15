@@ -40,7 +40,14 @@ if ! has "$BROWSER"; then
   install_apk work/browser.apk
 fi
 
-say "4/6 Home screen"
+say "4/6 Switching off what is not needed"
+# Before the home screen: while Google's setup wizard is on, it takes Home from any new launcher.
+"$BASE/tools/disable.sh" "$LIST"
+for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
+  tv settings put global "$scale" 0.5
+done
+
+say "5/6 Home screen"
 "$BASE/launcher/build-and-install.sh"
 # Four tiles only: every other TV app goes to the app library.
 mkdir -p work/theme
@@ -53,12 +60,6 @@ theme["hidden_apps"] = sorted(apps - set(theme["dock_apps"]))
 json.dump(theme, open(sys.argv[2], "w"), indent=2)
 ' theme/config.json work/theme/config.json
 "$BASE/tools/theme.sh" work/theme
-
-say "5/6 Switching off what is not needed"
-"$BASE/tools/disable.sh" "$LIST"
-for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
-  tv settings put global "$scale" 0.5
-done
 tv settings put secure screensaver_components "$LAUNCHER/.ClockDream"
 
 say "6/6 Checking the result"

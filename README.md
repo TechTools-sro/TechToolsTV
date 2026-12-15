@@ -2,7 +2,7 @@
 
 An extremely minimal home for Android TV. Turn the TV on and you get four things: **Streamer, YouTube, Netflix and a web browser**. No ads, no recommendations, no clutter.
 
-> **Status, 15 December 2026:** work in progress, nothing to install yet.
+> **Status, 15 December 2026:** the home screen runs on our first TV. The Streamer app is still being built, so `install.sh` cannot finish yet.
 
 Built on top of [CleanYourTV](https://github.com/Gathin23/cleanyourtv), which provides the launcher and the safe, reversible clean-up tools.
 
