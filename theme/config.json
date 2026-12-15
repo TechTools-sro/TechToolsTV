@@ -1,0 +1,22 @@
+{
+  "dock_apps": [
+    "cz.techtools.tv.streamer",
+    "com.google.android.youtube.tv",
+    "com.netflix.ninja",
+    "com.phlox.tvwebbrowser"
+  ],
+  "fill_dock": false,
+  "app_labels": ["com.phlox.tvwebbrowser=Browser"],
+  "app_library": true,
+  "library_button": true,
+  "show_library_pill": false,
+  "library_ok_opens": true,
+  "module_cards": false,
+  "show_greeting": false,
+  "show_network_pill": false,
+  "show_inputs_pill": false,
+  "icon_only_buttons": true,
+  "wallpaper": false,
+  "background_color": "#000000",
+  "reduced_motion": true
+}

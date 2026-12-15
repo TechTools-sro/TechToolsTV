@@ -1,0 +1,27 @@
+# TCL G10 (Realtek RTD2875P), Android TV 14: what TechToolsTV switches off.
+# Disabled, never uninstalled. ./restore.sh brings everything back.
+# Deliberately not here: streaming apps, voice search, Cast, AirPlay, Miracast, USB media player,
+# and com.tcl.ttvs, which also delivers the system updates.
+
+# Google home parts that our home screen replaces
+com.google.android.tungsten.setupwraith    # setup wizard, also claims Home
+com.google.android.apps.tv.dreamx          # ambient screensaver
+
+# TCL content, ads and account prompts
+com.tcl.channelplus
+com.tcl.waterfall.overseas
+com.tcl.tv.tclhome_passive
+com.tcl.partnercustomizer
+com.tcl.interactive
+com.tcl.smartlink.core                     # can install apps silently
+com.tcl.messagebox
+com.tcl.usercenter
+com.tcl.smartalexa
+
+# Shop demo, manuals, log upload
+com.tcl.exhibit
+com.tcl.esticker
+com.tcl.ocean.instructions
+com.tcl.repairguide
+com.tcl.logkit
+com.google.android.feedback

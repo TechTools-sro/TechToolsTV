@@ -14,7 +14,7 @@ Measured over ADB on 15 December 2026, before anything on the TV was changed.
 
 Locked: `ro.boot.flash.locked=1`, `ro.boot.vbmeta.device_state=locked`, `ro.boot.verifiedbootstate=green`.
 
-Developer options do show an **OEM unlocking** switch ("Allow the bootloader to be unlocked"). It is off (`sys.oem_unlock_allowed=0`). Whether the bootloader then really unlocks is not known: fastboot was not tried. Unlocking erases the TV, and we found no ROM for this chip as of 15 December 2026.
+Developer options do show an **OEM unlocking** switch ("Allow the bootloader to be unlocked"). Turning it on only allows unlocking: afterwards `sys.oem_unlock_allowed` reads 1, but the bootloader stays locked. Whether fastboot then really unlocks it is not known, we did not try. Unlocking erases the TV, and we found no ROM for this chip as of 15 December 2026.
 
 ## Baseline performance
 
@@ -37,8 +37,11 @@ The most likely cause of the lag is memory pressure. A really bad stutter did no
 |---|---|
 | `com.google.android.apps.tv.launcherx` (Google home screen) | 194 MB |
 | `com.google.android.apps.tv.dreamx` (screensaver) | 63 MB |
-| `com.tcl.ttvs` (Alexa, statistics, messages, casting from the TCL app) | 30 MB |
 
 ## Must stay enabled
 
-`com.tcl.suspension` (HDMI input menu), `com.tcl.tv`, `com.tcl.tvinput`, `com.tcl.systemserver`, `com.tcl.dashboard`, `com.tcl.autopair`, `com.google.android.gms`.
+`com.tcl.ttvs` (delivers the system updates, despite its Alexa and statistics services), `com.tcl.suspension` (HDMI input menu), `com.tcl.tv`, `com.tcl.tvinput`, `com.tcl.systemserver`, `com.tcl.dashboard`, `com.tcl.autopair`, `com.google.android.gms`.
+
+## Remote control
+
+With the stock launcher off, the remote's Netflix, YouTube and Settings buttons stop working on this platform. The CleanYourTV key helper (`HOME_KEY_SERVICE=1`) brings them back, but then a held volume button moves only one step. We leave the helper off. Source: [CleanYourTV notes for the G10](https://github.com/Gathin23/cleanyourtv/blob/main/docs/devices/tcl-g10-app-keys.md), not yet checked on our TV.

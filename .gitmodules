@@ -1,0 +1,5 @@
+[submodule "vendor/cleanyourtv"]
+	path = vendor/cleanyourtv
+	url = https://github.com/Gathin23/cleanyourtv
+	shallow = true
+	ignore = dirty

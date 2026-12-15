@@ -11,8 +11,14 @@ What it is and where it stands: [README.md](README.md). History: [CHANGELOG.md](
 - ⚠️ Never disable the stock launcher before the new one is confirmed as Home. The TV would be left on a black screen.
 - Work goes straight to `main`.
 
+- `vendor/cleanyourtv` is a pinned submodule. Never edit it: our part is only the theme, the package list, the Streamer app and two scripts.
+
 ## Files
 
 | File | What is in it |
 |---|---|
+| `install.sh`, `restore.sh`, `common.sh` | Set the TV up, and put it back |
+| `theme/config.json` | The home screen. `install.sh` adds `hidden_apps` from the apps it finds on the TV |
+| `packages/tcl-g10.txt` | What gets switched off on the TCL G10, and what is left on purpose |
+| `streamer/` | The Streamer TV app |
 | [docs/tcl-g10.md](docs/tcl-g10.md) | Our first TV: what it is, baseline measurements, what must stay enabled, known traps |
