@@ -3,8 +3,10 @@
     "cz.techtools.tv.streamer",
     "com.google.android.youtube.tv",
     "com.netflix.ninja",
+    "net.cme.voyo.cz.tvapp",
     "com.phlox.tvwebbrowser"
   ],
+  "columns": 5,
   "fill_dock": false,
   "app_labels": ["com.phlox.tvwebbrowser=Browser"],
   "app_library": true,

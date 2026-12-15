@@ -49,7 +49,7 @@ done
 
 say "5/6 Home screen"
 "$BASE/launcher/build-and-install.sh"
-# Four tiles only: every other TV app goes to the app library.
+# Only the tiles from our theme: every other TV app goes to the app library.
 mkdir -p work/theme
 tv cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER |
   python3 -I -c '

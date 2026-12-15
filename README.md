@@ -1,16 +1,16 @@
 # TechToolsTV
 
-An extremely minimal home for Android TV. Turn the TV on and you get four things: **Streamer, YouTube, Netflix and a web browser**. No ads, no recommendations, no clutter.
+An extremely minimal home for Android TV. Turn the TV on and you get five things: **Streamer, YouTube, Netflix, Oneplay and a web browser**. No ads, no recommendations, no clutter.
 
-![Home screen with a clock and four tiles: Streamer, YouTube, Netflix and the browser](docs/home.jpg)
+![Home screen with a clock and five tiles: Streamer, YouTube, Netflix, Oneplay and the browser](docs/home.jpg)
 
-> **Status, 16 December 2026:** running on our first TV, a TCL G10. All four tiles open, and Streamer plays films and series. Still to be tried there: a restart of the TV and the undo script.
+> **Status, 16 December 2026:** running on our first TV, a TCL G10. All five tiles open, and Streamer plays films and series. Still to be tried there: a restart of the TV and the undo script.
 
 | Part | What it is |
 |---|---|
-| Home screen | The [CleanYourTV](https://github.com/Gathin23/cleanyourtv) launcher with our four-tile theme. All other apps are behind the grid button at the top right. |
+| Home screen | The [CleanYourTV](https://github.com/Gathin23/cleanyourtv) launcher with our five-tile theme. All other apps are behind the grid button at the top right. |
 | Streamer | [A small TV app](streamer/README.md) for your own streaming server, driven by the remote. You set the server address. |
-| YouTube and Netflix | The official TV apps that came with the TV. |
+| YouTube, Netflix and Oneplay | The official TV apps. Oneplay is a Czech streaming service, its tile shows only when the app is installed. |
 | Browser | [TV Bro](https://github.com/truefedex/tv-bro): open source, Chromium engine, works with a remote. Chrome is not offered for TVs in Google Play. |
 
 On our TV, 6 to 7 % of frames came late while moving around the old home screen. With this one it was 0 %. [All measurements](docs/tcl-g10.md)
@@ -57,6 +57,6 @@ Our first TV ships with a locked bootloader, and there is no ROM for its chip th
 
 ## Credits
 
-[CleanYourTV](https://github.com/Gathin23/cleanyourtv) (MIT) and [TV Bro](https://github.com/truefedex/tv-bro) (BSD-3-Clause). YouTube and Netflix are trademarks of their owners. This project is not affiliated with them.
+[CleanYourTV](https://github.com/Gathin23/cleanyourtv) (MIT) and [TV Bro](https://github.com/truefedex/tv-bro) (BSD-3-Clause). YouTube, Netflix and Oneplay are trademarks of their owners. This project is not affiliated with them.
 
 © 2026 TechTools s.r.o.
