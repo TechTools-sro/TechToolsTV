@@ -1,0 +1,13 @@
+# Private settings (server address, TV address)
+config.env
+# Made on this computer or read from a TV
+backup/
+shots/
+work/
+*.apk
+*.keystore
+# Android build
+.gradle/
+build/
+local.properties
+.idea/

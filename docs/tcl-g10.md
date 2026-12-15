@@ -1,0 +1,42 @@
+# TCL 55" G10: facts and baseline
+
+Measured over ADB on 15 December 2026, before anything on the TV was changed.
+
+| | |
+|---|---|
+| Model | TCL Smart TV Pro, 55", model year 2024, device `G10`, product `G10_4K_GB` |
+| Chip | Realtek RTD2875P (`rtd6748`), 4 cores at 1.1 to 1.2 GHz, 32-bit apps only (`armeabi-v7a`) |
+| Memory | 1.9 GB RAM, of which video can take up to 780 MB. Storage 22 GB, 18 GB free |
+| System | Android TV 14 (SDK 34), `UTT2.250416.001`, build AU02, security patch 2026-06-05 |
+| WebView | 159.0.8154.59 |
+
+## Bootloader
+
+Locked: `ro.boot.flash.locked=1`, `ro.boot.vbmeta.device_state=locked`, `ro.boot.verifiedbootstate=green`, `sys.oem_unlock_allowed=0`. As of 15 December 2026 we found no unlock method and no ready-made ROM for this chip. Fastboot was not tried.
+
+## Baseline performance
+
+| Measurement | Value |
+|---|---|
+| Moved out to swap | 580 MB |
+| Opening YouTube after a long pause | 2,953 major page faults |
+| Opening YouTube again | 63 |
+| Scrolling the stock launcher | 6 to 7 % janky frames, median 16 to 23 ms per frame |
+| Idle CPU | 91 to 94 % |
+| Temperature | 60 to 63 °C, no throttling |
+
+The most likely cause of the lag is memory pressure. A really bad stutter did not show up while measuring.
+
+⚠️ A load average around 20 means nothing here: 19 Realtek driver threads wait permanently.
+
+## Memory that can be freed
+
+| Package | Memory |
+|---|---|
+| `com.google.android.apps.tv.launcherx` (Google home screen) | 194 MB |
+| `com.google.android.apps.tv.dreamx` (screensaver) | 63 MB |
+| `com.tcl.ttvs` (Alexa, statistics, messages, casting from the TCL app) | 30 MB |
+
+## Must stay enabled
+
+`com.tcl.suspension` (HDMI input menu), `com.tcl.tv`, `com.tcl.tvinput`, `com.tcl.systemserver`, `com.tcl.dashboard`, `com.tcl.autopair`, `com.google.android.gms`.
