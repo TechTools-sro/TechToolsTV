@@ -11,6 +11,7 @@ What it is and where it stands: [README.md](README.md). History: [CHANGELOG.md](
 - ⚠️ Never disable the stock launcher before the new one is confirmed as Home. The TV would be left on a black screen.
 - ⚠️ Somebody may be watching. Before sending keys, installing or restarting over ADB, check which app is in front and look for real remote presses: `logcat` lines with `handleKeyBeforeQueueing` and a `deviceId` other than -1.
 - Work goes straight to `main`.
+- To look inside Streamer on a TV, install its `assembleDebug` build and open the page with `adb forward tcp:9333 localabstract:webview_devtools_remote_<pid>`. Put the release build back afterwards.
 - `vendor/cleanyourtv` is a pinned submodule. Never edit it: our part is only the theme, the package list, the Streamer app and two scripts.
 
 ## Files
