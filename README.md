@@ -2,24 +2,58 @@
 
 An extremely minimal home for Android TV. Turn the TV on and you get four things: **Streamer, YouTube, Netflix and a web browser**. No ads, no recommendations, no clutter.
 
-> **Status, 15 December 2026:** the home screen runs on our first TV. The Streamer app is still being built, so `install.sh` cannot finish yet.
+![Home screen with a clock and four tiles: Streamer, YouTube, Netflix and the browser](docs/home.jpg)
 
-Built on top of [CleanYourTV](https://github.com/Gathin23/cleanyourtv), which provides the launcher and the safe, reversible clean-up tools.
+> **Status, 15 December 2026:** running on our first TV, a TCL G10. The Streamer app plays films there and is in its last tests. Until its code lands in this repository, `install.sh` cannot finish.
 
 | Part | What it is |
 |---|---|
-| Home screen | The CleanYourTV launcher with our four-tile theme. Other installed apps stay behind one "App library" button. |
+| Home screen | The [CleanYourTV](https://github.com/Gathin23/cleanyourtv) launcher with our four-tile theme. All other apps are behind the grid button at the top right. |
 | Streamer | A small TV app for your own streaming server, driven by the remote. You set the server address. |
 | YouTube and Netflix | The official TV apps that came with the TV. |
 | Browser | [TV Bro](https://github.com/truefedex/tv-bro): open source, Chromium engine, works with a remote. Chrome is not offered for TVs in Google Play. |
 
+On our TV, 6 to 7 % of frames came late while moving around the old home screen. With this one it was 0 %. [All measurements](docs/tcl-g10.md)
+
+## Install
+
+You need a Linux computer on the same network as the TV, with `git`, `curl`, Python 3, JDK 17 and the Android SDK (platform 34 and platform-tools).
+
+1. On the TV, turn on **USB debugging** in Developer options. YouTube and Netflix must be installed.
+2. On the computer:
+
+   ```
+   git clone --recurse-submodules https://github.com/TechTools-sro/TechToolsTV.git
+   cd TechToolsTV
+   echo 'STREAMER_URL=https://your-server.example' > config.env
+   ./install.sh <tv-ip>
+   ```
+
+3. When the TV asks about this computer, allow it and run the script again.
+
+⚠️ The list of apps to switch off is made for the TCL G10. For another TV, write your own first and add it to the command: `./install.sh <tv-ip> packages/my-tv.txt`
+
+## What it changes on the TV
+
+- Switches off the original home screen and 17 preinstalled packages, mostly TCL content and ads. [The list](packages/tcl-g10.txt)
+- Makes animations twice as fast and sets a plain clock as the screensaver.
+- Uninstalls nothing that came with the TV.
+
+On the G10, the Netflix, YouTube and Settings buttons on the remote are expected to stop working, because the original home screen handled them. [Details](docs/tcl-g10.md#remote-control)
+
+## Undo
+
+```
+./restore.sh <tv-ip>
+```
+
+It uses the original state that `install.sh` saved in the `backup` folder, so keep that folder. We have not tried the undo on a real TV yet.
+
 ## Is it a custom ROM?
 
-No. It runs on top of the stock Android TV system, without root and without flashing, and it can be undone.
+No. It runs on top of the stock Android TV system, without root and without flashing.
 
-Our first TV, a TCL G10, ships with a locked bootloader, and there is no ROM for its chip that we know of. Netflix also expects a certified system: on a custom ROM it may refuse to run or drop to low quality.
-
-Measured facts about that TV: [docs/tcl-g10.md](docs/tcl-g10.md)
+Our first TV ships with a locked bootloader, and there is no ROM for its chip that we know of. Netflix also expects a certified system: on a custom ROM it may refuse to run or drop to low quality.
 
 ## Credits
 
