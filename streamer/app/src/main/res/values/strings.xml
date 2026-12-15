@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Streamer</string>
+    <string name="unavailable">Streamer is not available</string>
+    <string name="try_again">Press OK to try again</string>
+    <string name="position" translatable="false">%1$s / %2$s</string>
+</resources>

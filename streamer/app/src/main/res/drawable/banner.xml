@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV banner at the 320x180 size Android TV asks for (never rasterised at minSdk 26).
+     The word STREAMER is drawn as strokes, so no font or bitmap is needed. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180"
+    tools:ignore="VectorRaster">
+    <path
+        android:fillColor="#FF1B2430"
+        android:pathData="M0,0h320v180h-320z" />
+    <path
+        android:fillColor="#FFE53935"
+        android:pathData="M28,72L59,90L28,108Z" />
+    <path
+        android:pathData="M97,77 C94,72 82,71 79,76 C76,82 84,88 88,89 C93,91 99,95 97,102 C95,109 82,109 78,103
+            M105,72 H125 M115,72 V108
+            M132,108 V72 H143 C149,72 152,76 152,81 C152,86 149,90 143,90 H132 M143,90 L152,108
+            M179,72 H159 V108 H179 M159,90 H175
+            M186,108 L196,72 L206,108 M189.5,96 H202.5
+            M213,108 V72 L223,94 L233,72 V108
+            M260,72 H240 V108 H260 M240,90 H256
+            M267,108 V72 H278 C284,72 287,76 287,81 C287,86 284,90 278,90 H267 M278,90 L287,108"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -56,4 +56,11 @@ Google's setup wizard, `com.google.android.tungsten.setupwraith`, also claims Ho
 
 ## Remote control
 
-With the stock launcher off, the remote's Netflix, YouTube and Settings buttons stop working on this platform. The CleanYourTV key helper (`HOME_KEY_SERVICE=1`) brings them back, but then a held volume button moves only one step. We leave the helper off. Source: [CleanYourTV notes for the G10](https://github.com/Gathin23/cleanyourtv/blob/main/docs/devices/tcl-g10-app-keys.md), not yet checked on our TV.
+With the stock launcher off, the remote's Netflix, YouTube and Settings buttons stop working on this platform. The CleanYourTV key helper (`HOME_KEY_SERVICE=1`) brings them back, but then a held volume button moves only one step. We leave the helper off. Source: [CleanYourTV notes for the G10](https://github.com/Gathin23/cleanyourtv/blob/main/docs/devices/tcl-g10-app-keys.md).
+
+Checked on our TV with `input keyevent` and the codes from those notes: Netflix (4062), YouTube (4065) and Settings (83) do nothing, Home works.
+
+## Films in Streamer
+
+- Films play through the TV's hardware decoder on a video layer of their own, under the app window. A 720×320 film at 25 frames per second showed 500 frames in 20 seconds with none dropped. Larger films were not measured yet.
+- ⚠️ Screenshots taken over ADB show the film as black, because they miss that layer. It does not mean that the picture is missing.

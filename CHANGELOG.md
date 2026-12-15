@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16
+
+- The Streamer app: films, series and search driven by the remote, full-screen player, one OK for the next episode, Back returns to what was watched last. Tested on the first TV.
+- README: picture, install steps, what changes on the TV and how to undo it.
+
 ## 2026-12-15
 
 - The home screen runs on the first TV: YouTube, Netflix and the browser as tiles, the other apps in the library, 17 packages switched off. Smoothness before and after is in `docs/tcl-g10.md`.

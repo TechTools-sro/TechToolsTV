@@ -4,12 +4,12 @@ An extremely minimal home for Android TV. Turn the TV on and you get four things
 
 ![Home screen with a clock and four tiles: Streamer, YouTube, Netflix and the browser](docs/home.jpg)
 
-> **Status, 15 December 2026:** running on our first TV, a TCL G10. The Streamer app plays films there and is in its last tests. Until its code lands in this repository, `install.sh` cannot finish.
+> **Status, 16 December 2026:** running on our first TV, a TCL G10. All four tiles open, and Streamer plays films and series. Still to be tried there: a restart of the TV and the undo script.
 
 | Part | What it is |
 |---|---|
 | Home screen | The [CleanYourTV](https://github.com/Gathin23/cleanyourtv) launcher with our four-tile theme. All other apps are behind the grid button at the top right. |
-| Streamer | A small TV app for your own streaming server, driven by the remote. You set the server address. |
+| Streamer | [A small TV app](streamer/README.md) for your own streaming server, driven by the remote. You set the server address. |
 | YouTube and Netflix | The official TV apps that came with the TV. |
 | Browser | [TV Bro](https://github.com/truefedex/tv-bro): open source, Chromium engine, works with a remote. Chrome is not offered for TVs in Google Play. |
 
@@ -39,7 +39,7 @@ You need a Linux computer on the same network as the TV, with `git`, `curl`, Pyt
 - Makes animations twice as fast and sets a plain clock as the screensaver.
 - Uninstalls nothing that came with the TV.
 
-On the G10, the Netflix, YouTube and Settings buttons on the remote are expected to stop working, because the original home screen handled them. [Details](docs/tcl-g10.md#remote-control)
+On the G10, the Netflix, YouTube and Settings buttons on the remote stop working, because the original home screen handled them. The tiles and the gear on the home screen replace them. [Details](docs/tcl-g10.md#remote-control)
 
 ## Undo
 
