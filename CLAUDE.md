@@ -10,6 +10,7 @@ What it is and where it stands: [README.md](README.md). History: [CHANGELOG.md](
 - Everything done to a TV must be reversible: disable packages, never uninstall the ones that shipped with it.
 - ⚠️ Never disable the stock launcher before the new one is confirmed as Home. The TV would be left on a black screen.
 - ⚠️ Somebody may be watching. Before sending keys, installing or restarting over ADB, check which app is in front and look for real remote presses: `logcat` lines with `handleKeyBeforeQueueing` and a `deviceId` other than -1. On the G10 that log goes back only about a minute.
+- ⚠️ One TV, one computer. Our two apps are signed with the debug key of the computer that built them (`~/.android/debug.keystore`), so a TV refuses updates from another one. The undo data in `backup/` and `~/.cleanyourtv/` is only there too.
 - Work goes straight to `main`.
 - To look inside Streamer on a TV, install its `assembleDebug` build and open the page with `adb forward tcp:9333 localabstract:webview_devtools_remote_<pid>`. Put the release build back afterwards.
 - `vendor/cleanyourtv` is a pinned submodule. Never edit it: our part is only the theme, the package list, the Streamer app and two scripts.

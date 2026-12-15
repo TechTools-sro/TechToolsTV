@@ -3,7 +3,8 @@
 ## 2026-12-16
 
 - Oneplay is the fifth tile on Home.
-- The Streamer app: films, series and search driven by the remote, full-screen player, one OK for the next episode, Back returns to what was watched last. Tested on the first TV.
+- The Streamer app: films, series and search driven by the remote, full-screen player, one OK for the next episode, Back returns to what was watched last. Checked on the first TV with simulated remote keys, plus 17 unit tests.
+- Not checked yet: a restart of the TV, `restore.sh`, and films larger than 720×320.
 - README: picture, install steps, what changes on the TV and how to undo it.
 
 ## 2026-12-15
