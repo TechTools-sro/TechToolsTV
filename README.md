@@ -17,7 +17,7 @@ Built on top of [CleanYourTV](https://github.com/Gathin23/cleanyourtv), which pr
 
 No. It runs on top of the stock Android TV system, without root and without flashing, and it can be undone.
 
-Our first TV, a TCL G10, ships with a locked bootloader and we have not found a way to unlock it. Netflix also expects a certified system: on a custom ROM it may refuse to run or drop to low quality.
+Our first TV, a TCL G10, ships with a locked bootloader, and there is no ROM for its chip that we know of. Netflix also expects a certified system: on a custom ROM it may refuse to run or drop to low quality.
 
 Measured facts about that TV: [docs/tcl-g10.md](docs/tcl-g10.md)
 

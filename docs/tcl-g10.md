@@ -12,7 +12,9 @@ Measured over ADB on 15 December 2026, before anything on the TV was changed.
 
 ## Bootloader
 
-Locked: `ro.boot.flash.locked=1`, `ro.boot.vbmeta.device_state=locked`, `ro.boot.verifiedbootstate=green`, `sys.oem_unlock_allowed=0`. As of 15 December 2026 we found no unlock method and no ready-made ROM for this chip. Fastboot was not tried.
+Locked: `ro.boot.flash.locked=1`, `ro.boot.vbmeta.device_state=locked`, `ro.boot.verifiedbootstate=green`.
+
+Developer options do show an **OEM unlocking** switch ("Allow the bootloader to be unlocked"). It is off (`sys.oem_unlock_allowed=0`). Whether the bootloader then really unlocks is not known: fastboot was not tried. Unlocking erases the TV, and we found no ROM for this chip as of 15 December 2026.
 
 ## Baseline performance
 
